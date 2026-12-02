@@ -1,108 +1,195 @@
 {
-  "bar": {
-    "id": "P",
-    "size": 12,
-    "grain": "x",
+  "rail": {
+    "stock": "S",
+    "length": 24,
     "archive": [
-      8,
-      10
-    ]
-  },
-  "mounts": {
-    "m1": {
-      "length": 12,
-      "offset": 0
-    },
-    "m2": {
-      "length": 12,
-      "offset": -1
-    }
-  },
-  "scans": [
-    {
-      "id": "s1",
-      "mount": "m1",
-      "direction": "out",
-      "local": [
-        0,
-        6
-      ]
-    },
-    {
-      "id": "s2",
-      "mount": "m1",
-      "direction": "back",
-      "local": [
-        0,
-        6
-      ]
-    },
-    {
-      "id": "s3",
-      "mount": "m2",
-      "direction": "back",
-      "local": [
-        0,
-        4
-      ]
-    }
-  ],
-  "requests": {
-    "short": {
-      "length": 3
-    },
-    "long": {
-      "length": 7
-    },
-    "free": {
-      "length": 2
-    }
-  },
-  "plans": [
-    [
-      "request",
-      "short",
-      "P"
-    ],
-    [
-      "request",
-      "long",
-      "P"
-    ]
-  ],
-  "events": [
-    [
-      "cut",
-      "P",
-      "P1",
       [
+        20,
+        24
+      ]
+    ],
+    "mounts": {
+      "m1": [
+        0,
+        22
+      ],
+      "m2": [
+        1,
+        23
+      ]
+    },
+    "heads": {
+      "hF": "F",
+      "hR": "R"
+    },
+    "validMountIds": [
+      "m1",
+      "m2"
+    ]
+  },
+  "pieces": {
+    "P": {
+      "span": [
         2,
         5
+      ],
+      "at": "downstream"
+    },
+    "Q": {
+      "span": [
+        5,
+        8
+      ],
+      "at": "downstream"
+    },
+    "R": {
+      "span": [
+        8,
+        11
+      ],
+      "at": "downstream"
+    },
+    "T": {
+      "span": [
+        11,
+        14
+      ],
+      "at": "upstream"
+    }
+  },
+  "pairs": {
+    "m1": [
+      [
+        "P",
+        "Q"
+      ],
+      [
+        "Q",
+        "R"
+      ]
+    ],
+    "m2": [
+      [
+        "P",
+        "Q"
+      ],
+      [
+        "Q",
+        "R"
+      ]
+    ]
+  },
+  "orders": {
+    "frame": {
+      "need": "pair",
+      "due": 160,
+      "manifestRequired": false
+    },
+    "show": {
+      "need": "single",
+      "piece": "P",
+      "due": 60,
+      "returnDue": 190
+    },
+    "crate": {
+      "need": "pair",
+      "due": 160,
+      "manifestRequired": true
+    }
+  },
+  "events": [
+    [
+      1,
+      "scan",
+      "pass-1",
+      "hR",
+      [
+        12,
+        17
       ]
     ],
     [
-      "take",
-      "P1",
-      "short"
-    ],
-    [
-      "remount",
+      2,
+      "receive",
       "P",
-      "m2"
+      "rec-P"
     ],
     [
-      "lateScan",
-      "s2"
+      3,
+      "receive",
+      "Q",
+      "rec-Q"
+    ],
+    [
+      4,
+      "receive",
+      "R",
+      "rec-R"
+    ],
+    [
+      10,
+      "request",
+      "frame"
+    ],
+    [
+      12,
+      "request",
+      "show"
+    ],
+    [
+      16,
+      "requestCut",
+      "T"
+    ],
+    [
+      22,
+      "faceWitness",
+      "R",
+      "pass-1",
+      "face-R"
+    ],
+    [
+      24,
+      "request",
+      "crate"
     ]
   ],
-  "control": {
-    "wrongMount": "m2",
-    "alternateLooseBar": {
-      "id": "Q",
-      "size": 8
+  "controls": {
+    "invalidatePair": {
+      "mount": "m2",
+      "piece": "R",
+      "witness": "reject-R"
+    },
+    "manifestAck": {
+      "department": "downstream",
+      "revision": "2"
+    },
+    "repeatReceipt": "rec-P",
+    "latePass": "pass-1",
+    "independentPair": {
+      "stock": "U",
+      "pieces": [
+        "U1",
+        "U2"
+      ],
+      "spans": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ]
+      ]
     }
   },
-  "limit": {
-    "rescan": 1
+  "packaging": {
+    "readyAt": 10,
+    "preparedFor": [
+      "P",
+      "Q"
+    ],
+    "otherJigReadyAt": 85
   }
 }
