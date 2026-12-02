@@ -1,0 +1,19 @@
+{
+  "consumer": "包装台",
+  "readback": [
+    "manifestId",
+    "revision",
+    "stock",
+    "pieceIds"
+  ],
+  "prior": {
+    "manifestId": "wrap-PQ",
+    "revision": 1,
+    "stock": "S",
+    "pieceIds": [
+      "P",
+      "Q"
+    ]
+  },
+  "contract": "同一清单编号的历史版本可查。实际包装使用当时有效且未确认撤回的整份件号列表。无具名清单的预约不生成此表。"
+}

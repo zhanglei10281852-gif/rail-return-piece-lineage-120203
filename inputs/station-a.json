@@ -1,0 +1,57 @@
+{
+  "source": "saw",
+  "role": "刀台与反向测头",
+  "wire": "object",
+  "commands": [
+    "cut"
+  ],
+  "reports": {
+    "pass": {
+      "minute": 1,
+      "kind": "railReading",
+      "payload": {
+        "pass": "pass-1",
+        "head": "hR",
+        "ticks": [
+          12,
+          17
+        ],
+        "mountCandidates": [
+          "m1",
+          "m2"
+        ]
+      }
+    },
+    "done-4": {
+      "minute": 16,
+      "kind": "cutFinished",
+      "payload": {
+        "stock": "S",
+        "piece": "T",
+        "span": [
+          11,
+          14
+        ],
+        "proof": "blade16"
+      },
+      "verb": "cut",
+      "subject": "T"
+    },
+    "new-pass": {
+      "minute": 28,
+      "kind": "railReading",
+      "payload": {
+        "pass": "pass-2",
+        "head": "hR",
+        "ticks": [
+          2,
+          4
+        ],
+        "inFixture": [
+          14,
+          20
+        ]
+      }
+    }
+  }
+}

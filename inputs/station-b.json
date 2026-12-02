@@ -1,0 +1,55 @@
+{
+  "source": "receiving",
+  "role": "收件与包装台",
+  "wire": "lines",
+  "commands": [
+    "confirm-manifest",
+    "hand-out",
+    "inspect-end"
+  ],
+  "reports": {
+    "place": {
+      "minute": 4,
+      "kind": "pieceAccepted",
+      "payload": {
+        "piece": "R",
+        "stock": "S",
+        "proof": "rec-R"
+      }
+    },
+    "done-4": {
+      "minute": 22,
+      "kind": "endInspection",
+      "payload": {
+        "piece": "R",
+        "pass": "pass-1",
+        "face": "r-left",
+        "grain": "F",
+        "proof": "face-R"
+      },
+      "verb": "inspect-end",
+      "subject": "R"
+    },
+    "wrap-change": {
+      "minute": 38,
+      "kind": "packingAcceptedChange",
+      "payload": {
+        "manifestId": "wrap-PQ",
+        "revision": 2
+      },
+      "verb": "confirm-manifest",
+      "subject": "wrap-PQ"
+    },
+    "display-P": {
+      "minute": 20,
+      "kind": "pickupAtCounter",
+      "payload": {
+        "piece": "P",
+        "order": "show",
+        "proof": "take-P"
+      },
+      "verb": "hand-out",
+      "subject": "P"
+    }
+  }
+}
