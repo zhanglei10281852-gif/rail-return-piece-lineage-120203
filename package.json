@@ -7,6 +7,10 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "start": "node workbench.mjs",
+    "demo": "node scenario.mjs",
+    "demo:keep": "node scenario.mjs --keep",
+    "inspect": "node inspect-inputs.mjs"
   }
 }
