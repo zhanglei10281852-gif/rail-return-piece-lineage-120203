@@ -1,0 +1,108 @@
+{
+  "bar": {
+    "id": "P",
+    "size": 12,
+    "grain": "x",
+    "archive": [
+      8,
+      10
+    ]
+  },
+  "mounts": {
+    "m1": {
+      "length": 12,
+      "offset": 0
+    },
+    "m2": {
+      "length": 12,
+      "offset": -1
+    }
+  },
+  "scans": [
+    {
+      "id": "s1",
+      "mount": "m1",
+      "direction": "out",
+      "local": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "s2",
+      "mount": "m1",
+      "direction": "back",
+      "local": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "s3",
+      "mount": "m2",
+      "direction": "back",
+      "local": [
+        0,
+        4
+      ]
+    }
+  ],
+  "requests": {
+    "short": {
+      "length": 3
+    },
+    "long": {
+      "length": 7
+    },
+    "free": {
+      "length": 2
+    }
+  },
+  "plans": [
+    [
+      "request",
+      "short",
+      "P"
+    ],
+    [
+      "request",
+      "long",
+      "P"
+    ]
+  ],
+  "events": [
+    [
+      "cut",
+      "P",
+      "P1",
+      [
+        2,
+        5
+      ]
+    ],
+    [
+      "take",
+      "P1",
+      "short"
+    ],
+    [
+      "remount",
+      "P",
+      "m2"
+    ],
+    [
+      "lateScan",
+      "s2"
+    ]
+  ],
+  "control": {
+    "wrongMount": "m2",
+    "alternateLooseBar": {
+      "id": "Q",
+      "size": 8
+    }
+  },
+  "limit": {
+    "rescan": 1
+  }
+}
